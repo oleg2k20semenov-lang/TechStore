@@ -1,16 +1,83 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+# TechStore — интернет-магазин электроники
 
-Currently, two official plugins are available:
+## Описание
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+TechStore — учебное SPA-приложение интернет-магазина электроники.
+Пользователь может просматривать каталог, искать товары, использовать фильтры,
+открывать подробные карточки товаров и добавлять позиции в корзину.
 
-## React Compiler
+В приложении реализованы расчёт скидок и НДС, оформление заказа,
+валидация форм и сохранение корзины в localStorage.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Технологический стек
 
-## Expanding the Oxlint configuration
+- React 19
+- JavaScript ES2023+
+- Vite 6
+- React Router DOM 6
+- CSS Modules
+- Context API
+- localStorage
+- AbortController
+- useDebounce
+- Oxlint
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Маршруты
+
+| URL | Назначение |
+|---|---|
+| / | Каталог товаров |
+| /product/:id | Детальная карточка товара |
+| /cart | Корзина покупок |
+| /checkout | Оформление заказа |
+| * | Страница 404 |
+
+## Функциональность
+
+- Загрузка каталога через Mock API.
+- Асинхронный поиск с debounce 300 мс.
+- Отмена устаревших запросов.
+- Фильтрация по категории, цене и наличию.
+- Добавление и удаление товаров.
+- Изменение количества товаров.
+- Расчёт скидки и НДС.
+- Валидация формы оформления.
+- Сохранение корзины после перезагрузки страницы.
+
+## Структура проекта
+
+- api — работа с данными.
+- components — переиспользуемые компоненты.
+- context — глобальное состояние корзины.
+- hooks — пользовательские React-хуки.
+- pages — страницы приложения.
+- styles — глобальные CSS-переменные.
+- utils — валидация, расчёты и форматирование.
+
+## Запуск проекта
+
+Установите зависимости:
+
+npm install
+
+Запустите сервер:
+
+npm run dev
+
+Проверка кода:
+
+npm run lint
+
+Production-сборка:
+
+npm run build
+
+## Источник данных
+
+В проекте используется Mock API с тестовым каталогом из восьми товаров.
+Запросы имитируют задержку сервера и поддерживают AbortSignal.
+
+Корзина сохраняется в localStorage под ключом techstore-cart.
+
+Для сброса корзины удалите ключ techstore-cart в DevTools -> Application -> Local Storage.

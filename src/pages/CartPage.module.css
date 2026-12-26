@@ -1,0 +1,146 @@
+.page h1 {
+    margin-top: 0;
+}
+
+.cartLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 24px;
+    align-items: start;
+}
+
+.items {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px;
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.item img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    background: #f7f8fb;
+    border-radius: var(--radius-sm);
+}
+
+.itemInfo {
+    flex: 1;
+    min-width: 0;
+}
+
+.itemInfo h2 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.itemInfo p {
+    margin: 0 0 10px;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.quantity button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    border-radius: 6px;
+}
+
+.itemActions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.itemActions button,
+.clearButton {
+    border: none;
+    color: var(--color-danger);
+    background: var(--color-danger-soft);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+}
+
+.summary {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 22px;
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.summary h2 {
+    margin: 0 0 8px;
+}
+
+.summary > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.total {
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+    font-size: 17px !important;
+}
+
+.summary a,
+.empty a {
+    padding: 13px;
+    text-align: center;
+    text-decoration: none;
+    color: white;
+    background: var(--color-accent);
+    border-radius: var(--radius-sm);
+}
+
+.empty {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.empty a {
+    display: inline-block;
+    margin-top: 16px;
+}
+
+@media (max-width: 768px) {
+    .cartLayout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .item {
+        flex-wrap: wrap;
+    }
+
+    .itemActions {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
