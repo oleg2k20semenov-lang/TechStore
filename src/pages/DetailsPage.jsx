@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react';
+import NotFoundPage from './NotFoundPage.jsx';
 
 import {
     useNavigate,
@@ -59,7 +60,9 @@ function DetailsPage() {
     const goBack = () => {
         navigate(location.state?.from || '/');
     };
-
+    if (status === 'empty') {
+    return <NotFoundPage />;
+    }
     return (
         <section>
             <button
