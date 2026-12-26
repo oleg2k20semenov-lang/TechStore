@@ -1,0 +1,18 @@
+.message {
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+    color: var(--color-text-muted);
+}
+
+.message button {
+    padding: 10px 18px;
+    color: white;
+    background: var(--color-accent);
+    border: none;
+    border-radius: var(--radius-sm);
+}

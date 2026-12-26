@@ -1,0 +1,58 @@
+
+:root {
+    font-family: Arial, sans-serif;
+    color: #263248;
+    background: #f3f5f9;
+
+    --color-accent: #5278bd;
+    --color-accent-hover: #3e619f;
+    --color-accent-soft: #eaf0fb;
+
+    --color-danger: #c34242;
+    --color-danger-soft: #fceaea;
+
+    --color-success: #27864b;
+
+    --color-text: #263248;
+    --color-text-muted: #8993a3;
+
+    --color-border: #e5e9f0;
+    --color-surface: #ffffff;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background: #f3f5f9;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+img {
+    max-width: 100%;
+}
