@@ -10,17 +10,21 @@ function ProductCard({ product }) {
     const { addToCart } = useCart();
     const location = useLocation();
 
+    const productPath = `/product/${product.id}`;
+    const categoryName = product.category.replaceAll('-', ' ');
+
     return (
         <article className={styles.card}>
             <Link
-                to={`/product/${product.id}`}
+                to={productPath}
                 state={{ from: location.pathname }}
                 className={styles.imageLink}
             >
                 <img
                     src={product.image}
                     alt={product.title}
-                    onError={(e) => {
+                    loading="lazy"
+                    onError={e => {
                         e.currentTarget.onerror = null;
                         e.currentTarget.src = '/placeholder.svg';
                     }}
@@ -29,12 +33,12 @@ function ProductCard({ product }) {
 
             <div className={styles.content}>
                 <span className={styles.category}>
-                    {product.category}
+                    {categoryName}
                 </span>
 
                 <h3>
                     <Link
-                        to={`/product/${product.id}`}
+                        to={productPath}
                         state={{ from: location.pathname }}
                     >
                         {product.title}
@@ -42,7 +46,7 @@ function ProductCard({ product }) {
                 </h3>
 
                 <div className={styles.rating}>
-                    ★ {product.rating}
+                    ★ {product.rating.toFixed(1)}
                 </div>
 
                 <p className={styles.price}>
@@ -56,12 +60,14 @@ function ProductCard({ product }) {
                             : styles.unavailable
                     }
                 >
-                    {product.inStock ? 'В наличии' : 'Нет в наличии'}
+                    {product.inStock
+                        ? `В наличии: ${product.stock} шт.`
+                        : 'Нет в наличии'}
                 </span>
 
                 <div className={styles.actions}>
                     <Link
-                        to={`/product/${product.id}`}
+                        to={productPath}
                         state={{ from: location.pathname }}
                         className={styles.detailsButton}
                     >

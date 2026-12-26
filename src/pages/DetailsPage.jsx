@@ -17,21 +17,27 @@ import styles from './DetailsPage.module.css';
 
 function DetailsPage() {
     const { id } = useParams();
-
     const navigate = useNavigate();
     const location = useLocation();
 
     const { addToCart } = useCart();
 
     const [product, setProduct] = useState(null);
-    const [status, setStatus] = useState('loading');
+    const [status, setStatus] = useState('idle');
     const [error, setError] = useState('');
+    const [reloadKey, setReloadKey] = useState(0);
 
-    const loadProduct = (signal) => {
+    // Загрузка товара по ID
+    useEffect(() => {
+        const controller = new AbortController();
+
         setStatus('loading');
         setError('');
+        setProduct(null);
 
-        fetchProductById(id, { signal })
+        fetchProductById(id, {
+            signal: controller.signal
+        })
             .then(data => {
                 setProduct(data);
                 setStatus(data ? 'success' : 'empty');
@@ -39,23 +45,19 @@ function DetailsPage() {
             .catch(err => {
                 if (err.name === 'AbortError') return;
 
-                setError('Не удалось загрузить товар');
+                setError(
+                    err.message || 'Не удалось загрузить товар'
+                );
+
                 setStatus('error');
             });
-    };
-
-    useEffect(() => {
-        const controller = new AbortController();
-
-        loadProduct(controller.signal);
 
         return () => controller.abort();
-    }, [id]);
+    }, [id, reloadKey]);
 
+    // Возврат на предыдущую страницу
     const goBack = () => {
-        navigate(location.state?.from || '/', {
-            replace: true
-        });
+        navigate(location.state?.from || '/');
     };
 
     return (
@@ -70,11 +72,8 @@ function DetailsPage() {
 
             <StatusView
                 status={status}
-                error={error || 'Товар не найден'}
-                onRetry={() => {
-                    const controller = new AbortController();
-                    loadProduct(controller.signal);
-                }}
+                error={error}
+                onRetry={() => setReloadKey(prev => prev + 1)}
             >
                 {product && (
                     <article className={styles.details}>
@@ -82,7 +81,7 @@ function DetailsPage() {
                             <img
                                 src={product.image}
                                 alt={product.title}
-                                onError={(e) => {
+                                onError={e => {
                                     e.currentTarget.onerror = null;
                                     e.currentTarget.src = '/placeholder.svg';
                                 }}
@@ -91,13 +90,13 @@ function DetailsPage() {
 
                         <div className={styles.info}>
                             <span className={styles.category}>
-                                {product.category}
+                                {product.category.replaceAll('-', ' ')}
                             </span>
 
                             <h1>{product.title}</h1>
 
                             <p className={styles.rating}>
-                                ★ {product.rating}
+                                ★ {product.rating.toFixed(1)}
                             </p>
 
                             <p>{product.description}</p>
@@ -108,7 +107,7 @@ function DetailsPage() {
 
                             <p>
                                 {product.inStock
-                                    ? 'Есть в наличии'
+                                    ? `В наличии: ${product.stock} шт.`
                                     : 'Нет в наличии'}
                             </p>
 

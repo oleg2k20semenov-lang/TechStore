@@ -26,20 +26,22 @@ function FilterBar({
 
                 <select
                     value={category}
-                    onChange={(e) => onCategoryChange(e.target.value)}
+                    onChange={e => onCategoryChange(e.target.value)}
                 >
-                    <option value="all">Все категории</option>
+                    <option value="all">
+                        Все категории
+                    </option>
 
                     {categories.map(item => (
-                        <option key={item} value={item}>
-                            {item}
+                        <option key={item.slug} value={item.slug}>
+                            {item.name}
                         </option>
                     ))}
                 </select>
             </label>
 
             <fieldset>
-                <legend>Цена, ₽</legend>
+                <legend>Цена, $</legend>
 
                 <div className={styles.priceInputs}>
                     <input
@@ -47,7 +49,7 @@ function FilterBar({
                         min="0"
                         placeholder="От"
                         value={minPrice}
-                        onChange={(e) => onMinPriceChange(e.target.value)}
+                        onChange={e => onMinPriceChange(e.target.value)}
                         aria-label="Минимальная цена"
                     />
 
@@ -56,7 +58,7 @@ function FilterBar({
                         min="0"
                         placeholder="До"
                         value={maxPrice}
-                        onChange={(e) => onMaxPriceChange(e.target.value)}
+                        onChange={e => onMaxPriceChange(e.target.value)}
                         aria-label="Максимальная цена"
                     />
                 </div>
@@ -72,7 +74,7 @@ function FilterBar({
                 <input
                     type="checkbox"
                     checked={inStockOnly}
-                    onChange={(e) => onStockChange(e.target.checked)}
+                    onChange={e => onStockChange(e.target.checked)}
                 />
 
                 Только в наличии

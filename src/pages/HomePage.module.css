@@ -1,3 +1,4 @@
+
 .page {
     display: flex;
     flex-direction: column;
@@ -35,12 +36,19 @@
 
 .catalog {
     display: grid;
+    grid-template-areas: "filters products";
     grid-template-columns: 240px minmax(0, 1fr);
     gap: 24px;
     align-items: start;
 }
 
+.filtersArea {
+    grid-area: filters;
+    min-width: 0;
+}
+
 .productsSection {
+    grid-area: products;
     min-width: 0;
 }
 
@@ -73,7 +81,10 @@
 
 @media (max-width: 768px) {
     .catalog {
-        grid-template-columns: 1fr;
+        grid-template-areas:
+            "filters"
+            "products";
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .productGrid {
@@ -83,7 +94,7 @@
 
 @media (max-width: 420px) {
     .productGrid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .intro {

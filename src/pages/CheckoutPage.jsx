@@ -231,20 +231,28 @@ function CheckoutPage() {
                         Комментарий к заказу
 
                         <textarea
-                            name="comment"
-                            value={values.comment}
-                            onChange={handleChange}
-                            onBlur={handleBlur}
-                            aria-invalid={showError('comment')}
-                            aria-describedby="comment-counter"
-                        />
+                        name="comment"
+                        value={values.comment}
+                        onChange={handleChange}
+                        onBlur={handleBlur}
+                        aria-invalid={showError('comment')}
+                        aria-describedby={
+                            showError('comment')
+                                ? 'comment-error comment-counter'
+                                : 'comment-counter'
+                        }
+                    />
                     </label>
 
                     {showError('comment') && (
-                        <p className={styles.error} role="alert">
-                            {errors.comment}
-                        </p>
-                    )}
+    <p
+        id="comment-error"
+        className={styles.error}
+        role="alert"
+    >
+        {errors.comment}
+    </p>
+)}
 
                     <span id="comment-counter" className={styles.counter}>
                         {values.comment.length} / 200

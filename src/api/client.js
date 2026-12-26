@@ -1,154 +1,130 @@
 
-const MOCK_DELAY = 450;
+const API_BASE_URL = (
+    import.meta.env.VITE_API_BASE_URL || 'https://dummyjson.com'
+).replace(/\/+$/, '');
 
-// Тестовый каталог товаров
-const PRODUCTS = [
-    {
-        id: 1,
-        title: 'Apple iPhone 15',
-        category: 'Смартфоны',
-        price: 79990,
-        inStock: true,
-        rating: 4.8,
-        image: '/placeholder.svg',
-        description: 'Смартфон с OLED-дисплеем, производительным процессором и современной камерой.'
-    },
-    {
-        id: 2,
-        title: 'Samsung Galaxy S24',
-        category: 'Смартфоны',
-        price: 69990,
-        inStock: true,
-        rating: 4.7,
-        image: '/placeholder.svg',
-        description: 'Современный смартфон с ярким экраном и интеллектуальными функциями.'
-    },
-    {
-        id: 3,
-        title: 'Apple MacBook Air M3',
-        category: 'Ноутбуки',
-        price: 129990,
-        inStock: true,
-        rating: 4.9,
-        image: '/placeholder.svg',
-        description: 'Лёгкий ноутбук для работы, учёбы и повседневных задач.'
-    },
-    {
-        id: 4,
-        title: 'ASUS TUF Gaming A15',
-        category: 'Ноутбуки',
-        price: 109990,
-        inStock: false,
-        rating: 4.6,
-        image: '/placeholder.svg',
-        description: 'Игровой ноутбук с производительной видеокартой и системой охлаждения.'
-    },
-    {
-        id: 5,
-        title: 'Sony WH-1000XM5',
-        category: 'Наушники',
-        price: 32990,
-        inStock: true,
-        rating: 4.9,
-        image: '/placeholder.svg',
-        description: 'Беспроводные наушники с активным шумоподавлением.'
-    },
-    {
-        id: 6,
-        title: 'Apple AirPods Pro 2',
-        category: 'Наушники',
-        price: 24990,
-        inStock: true,
-        rating: 4.8,
-        image: '/placeholder.svg',
-        description: 'Компактные беспроводные наушники с адаптивным звуком.'
-    },
-    {
-        id: 7,
-        title: 'Samsung Galaxy Tab S9',
-        category: 'Планшеты',
-        price: 58990,
-        inStock: false,
-        rating: 4.7,
-        image: '/placeholder.svg',
-        description: 'Универсальный планшет для развлечений и продуктивной работы.'
-    },
-    {
-        id: 8,
-        title: 'Apple iPad Air',
-        category: 'Планшеты',
-        price: 64990,
-        inStock: true,
-        rating: 4.8,
-        image: '/placeholder.svg',
-        description: 'Тонкий планшет с качественным дисплеем и высокой производительностью.'
-    }
-];
+const ELECTRONICS_CATEGORIES = new Set([
+    'smartphones',
+    'laptops',
+    'tablets',
+    'mobile-accessories'
+]);
 
-// Имитация асинхронного запроса
-function mockRequest(callback, signal) {
-    return new Promise((resolve, reject) => {
-        if (signal?.aborted) {
-            reject(new DOMException('Запрос отменён', 'AbortError'));
-            return;
-        }
-
-        let settled = false;
-
-        const cleanup = () => {
-            clearTimeout(timer);
-            signal?.removeEventListener('abort', handleAbort);
-        };
-
-        const handleAbort = () => {
-            if (settled) return;
-
-            settled = true;
-            cleanup();
-
-            reject(new DOMException('Запрос отменён', 'AbortError'));
-        };
-
-        const timer = setTimeout(() => {
-            if (settled) return;
-
-            settled = true;
-            cleanup();
-
-            try {
-                resolve(callback());
-            } catch (error) {
-                reject(error);
-            }
-        }, MOCK_DELAY);
-
-        signal?.addEventListener('abort', handleAbort, {
-            once: true
-        });
+async function request(path, { signal, notFoundAsNull = false } = {}) {
+    const response = await fetch(`${API_BASE_URL}${path}`, {
+        headers: {
+            Accept: 'application/json'
+        },
+        signal
     });
-}
 
-// Получение всего каталога
-export function fetchProducts({ signal } = {}) {
-    return mockRequest(() => [...PRODUCTS], signal);
-}
+    if (notFoundAsNull && response.status === 404) {
+        return null;
+    }
 
-// Поиск товаров
-export function searchProducts(query, { signal } = {}) {
-    const normalized = query.trim().toLowerCase();
-
-    return mockRequest(() => {
-        return PRODUCTS.filter(product =>
-            product.title.toLowerCase().includes(normalized)
+    if (!response.ok) {
+        throw new Error(
+            `Ошибка сервера: ${response.status} ${response.statusText}`
         );
-    }, signal);
+    }
+
+    return response.json();
 }
 
-// Получение товара по ID
-export function fetchProductById(id, { signal } = {}) {
-    return mockRequest(() => {
-        return PRODUCTS.find(
-            product => String(product.id) === String(id)
-        ) || null;
-    }, signal);
+// Проверяем, относится ли товар к электронике
+function isElectronics(product) {
+    return ELECTRONICS_CATEGORIES.has(product.category);
+}
+
+// Нормализуем товар
+function normalizeProduct(product) {
+    return {
+        id: product.id,
+        title: product.title,
+        category: product.category,
+        price: product.price,
+        inStock: product.stock > 0,
+        rating: product.rating ?? 0,
+        image:
+            product.thumbnail ||
+            product.images?.[0] ||
+            '/placeholder.svg',
+        description: product.description || 'Описание отсутствует',
+        stock: product.stock ?? 0
+    };
+}
+
+// Весь каталог электроники
+export async function fetchProducts({ signal } = {}) {
+    const data = await request('/products?limit=0', { signal });
+
+    if (!Array.isArray(data.products)) {
+        throw new Error('Некорректный ответ сервера');
+    }
+
+    return data.products
+        .filter(isElectronics)
+        .map(normalizeProduct);
+}
+
+// Поиск электроники
+export async function searchProducts(query, { signal } = {}) {
+    const normalized = query.trim();
+
+    if (!normalized) {
+        return fetchProducts({ signal });
+    }
+
+    const params = new URLSearchParams({
+        q: normalized,
+        limit: '0'
+    });
+
+    const data = await request(
+        `/products/search?${params.toString()}`,
+        { signal }
+    );
+
+    if (!Array.isArray(data.products)) {
+        throw new Error('Некорректный ответ поиска');
+    }
+
+    return data.products
+        .filter(isElectronics)
+        .map(normalizeProduct);
+}
+
+// Категории электроники
+export async function fetchCategories({ signal } = {}) {
+    const data = await request('/products/categories', { signal });
+
+    if (!Array.isArray(data)) {
+        throw new Error('Не удалось получить категории');
+    }
+
+    return data
+        .filter(category =>
+            ELECTRONICS_CATEGORIES.has(category.slug)
+        )
+        .map(category => ({
+            slug: category.slug,
+            name: category.name
+        }));
+}
+
+// Товар по ID
+export async function fetchProductById(id, { signal } = {}) {
+    const data = await request(
+        `/products/${encodeURIComponent(id)}`,
+        {
+            signal,
+            notFoundAsNull: true
+        }
+    );
+
+    if (!data || !isElectronics(data)) {
+        return null;
+    }
+
+    return normalizeProduct(data);
 }

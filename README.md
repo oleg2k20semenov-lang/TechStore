@@ -57,6 +57,10 @@ TechStore — учебное SPA-приложение интернет-мага�
 
 ## Запуск проекта
 
+Создайте файл .env со следующей переменной:
+
+VITE_API_BASE_URL=https://dummyjson.com
+
 Установите зависимости:
 
 npm install
@@ -75,9 +79,19 @@ npm run build
 
 ## Источник данных
 
-В проекте используется Mock API с тестовым каталогом из восьми товаров.
-Запросы имитируют задержку сервера и поддерживают AbortSignal.
+Каталог загружается из публичного REST API DummyJSON.
 
-Корзина сохраняется в localStorage под ключом techstore-cart.
+Используются следующие endpoints:
 
-Для сброса корзины удалите ключ techstore-cart в DevTools -> Application -> Local Storage.
+- GET /products?limit=0 — загрузка каталога;
+- GET /products/search?q=... — поиск;
+- GET /products/categories — категории;
+- GET /products/:id — детальная информация о товаре.
+
+Для HTTP-запросов используется Fetch API.
+Отмена устаревших запросов реализована через AbortController.
+
+API предоставляет демонстрационные данные.
+Цены отображаются в USD.
+
+Корзина хранится в localStorage под ключом techstore-cart.
