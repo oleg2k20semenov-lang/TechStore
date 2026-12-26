@@ -1,0 +1,71 @@
+.filters {
+    padding: 20px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.filters h2 {
+    margin: 0 0 20px;
+    font-size: 18px;
+}
+
+.filters label,
+.filters fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 20px;
+}
+
+.filters select,
+.filters input[type="number"] {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: white;
+}
+
+.filters fieldset {
+    padding: 0;
+    border: 0;
+}
+
+.filters legend {
+    margin-bottom: 9px;
+}
+
+.priceInputs {
+    display: flex;
+    gap: 8px;
+}
+
+.priceInputs input {
+    width: 50%;
+}
+
+.stock {
+    flex-direction: row !important;
+    align-items: center;
+}
+
+.error {
+    margin: 0;
+    color: var(--color-danger);
+    font-size: 13px;
+}
+
+.reset {
+    width: 100%;
+    padding: 11px;
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    border: none;
+    border-radius: var(--radius-sm);
+}
+
+.reset:hover {
+    background: #dce6f8;
+}

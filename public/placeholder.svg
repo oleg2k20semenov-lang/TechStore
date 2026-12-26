@@ -1,0 +1,14 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+    <rect width="400" height="300" rx="16" fill="#f3f5f9"></rect>
+
+    <rect x="145" y="75" width="110" height="110" rx="12" fill="#dce6f8"></rect>
+
+    <path d="M170 145 L190 120 L210 145 L225 128 L240 155 H160 Z" fill="#5278bd"></path>
+
+    <circle cx="215" cy="105" r="10" fill="#5278bd"></circle>
+
+    <text x="200" y="220" text-anchor="middle" font-family="Arial" font-size="16" fill="#8993a3">
+        Нет изображения
+    </text>
+</svg>

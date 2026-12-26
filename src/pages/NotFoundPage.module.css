@@ -1,0 +1,29 @@
+
+.page {
+    padding: 70px 20px;
+    text-align: center;
+}
+
+.page h1 {
+    margin: 0;
+    font-size: 90px;
+    color: var(--color-accent);
+}
+
+.page h2 {
+    margin-top: 0;
+}
+
+.page p {
+    color: var(--color-text-muted);
+}
+
+.page a {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 12px 20px;
+    color: white;
+    background: var(--color-accent);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+}
